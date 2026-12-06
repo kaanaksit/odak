@@ -174,7 +174,7 @@ for item_id, item in enumerate(pos_x1):
 For more of these examples, you can either check our [course documentation](https://kaanaksit.com/odak/course) or visit our [unit tests](https://github.com/kaanaksit/odak/tree/master/test) to get inspired.
 
 ## ✍️ How to cite
-To add the link to this repository in your publication, please use [Zenodo's citation](https://zenodo.org/badge/latestdoi/3987171). 
+To add the link to this repository in your publication, please use [Zenodo's citation](https://doi.org/10.5281/zenodo.24891267). 
 If you have used `odak` in your research project, please consider citing any of the following works:
 
 
