@@ -5,6 +5,10 @@ from ...tools.asset import write_PLY
 from .boundary import reflect, intersect_w_triangle
 
 
+__all__ = [
+    "planar_mesh",
+]
+
 class planar_mesh:
 
     def __init__(

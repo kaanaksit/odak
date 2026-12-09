@@ -3,6 +3,10 @@ import numpy as np
 from plyfile import PlyData, PlyElement
 
 
+__all__ = [
+    "PLY_object",
+]
+
 class PLY_object:
     """
     A class to create an PLY file. This is useful for visualizing rays in different CAD software such as FreeCAD, Blender or Meshlab.

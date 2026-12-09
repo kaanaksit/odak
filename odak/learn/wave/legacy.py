@@ -10,6 +10,10 @@ from .util import (
 from ...log import logger
 
 
+__all__ = [
+    "multiplane_hologram_optimizer",
+]
+
 class multiplane_hologram_optimizer:
     """
     A highly configurable class for optimizing multiplane holograms.

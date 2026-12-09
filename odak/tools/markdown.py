@@ -1,6 +1,10 @@
 from .file import read_text_file
 
 
+__all__ = [
+    "markdown",
+]
+
 class markdown:
     """
     A class to work with markdown documents.

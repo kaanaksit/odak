@@ -2,6 +2,16 @@ import torch
 from .transformation import rotate_points
 
 
+__all__ = [
+    "evaluate_3d_gaussians",
+    "zernike_polynomial",
+    "generate_bspline_basis_2d",
+    "decompose_bspline_2d",
+    "compose_bspline_2d",
+    "decompose_wavelet_like",
+    "reconstruct_wavelet_like",
+]
+
 def evaluate_3d_gaussians(
     points,
     centers=torch.zeros(1, 3),

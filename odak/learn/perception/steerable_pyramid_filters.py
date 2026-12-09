@@ -1,6 +1,11 @@
 import torch
 
 
+__all__ = [
+    "crop_steerable_pyramid_filters",
+    "get_steerable_pyramid_filters",
+]
+
 def crop_steerable_pyramid_filters(filters, size):
     """
     Given original 9x9 NYU filters, this crops them to the desired size.

@@ -2,6 +2,10 @@ import torch
 from odak.learn.wave import calculate_amplitude, wavenumber, propagate_beam
 
 
+__all__ = [
+    "incoherent_focal_stack_rgbd",
+]
+
 def incoherent_focal_stack_rgbd(
     targets,
     masks,

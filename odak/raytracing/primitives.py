@@ -4,6 +4,18 @@ from ..tools.transformation import rotate_point, rotate_points
 from ..tools.vector import same_side, point_to_ray_distance
 
 
+__all__ = [
+    "define_plane",
+    "bring_plane_to_origin",
+    "center_of_triangle",
+    "is_it_on_triangle",
+    "define_circle",
+    "define_sphere",
+    "sphere_function",
+    "define_cylinder",
+    "cylinder_function",
+]
+
 def define_plane(point, angles=[0.0, 0.0, 0.0]):
     """
     Definition to generate a rotation matrix along X axis.

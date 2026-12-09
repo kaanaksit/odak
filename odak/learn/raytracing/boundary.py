@@ -5,6 +5,19 @@ from .primitives import is_it_on_triangle, is_it_on_triangle_batch, center_of_tr
 from ..tools.vector import distance_between_two_points
 
 
+__all__ = [
+    "refract",
+    "reflect",
+    "intersect_w_sphere",
+    "intersect_w_triangle",
+    "intersect_w_triangle_batch",
+    "intersect_w_surface",
+    "intersect_w_surface_batch",
+    "get_triangle_normal",
+    "get_sphere_normal_torch",
+    "intersect_w_circle",
+]
+
 def refract(vector, normvector, n1, n2, error=0.01):
     """
     Definition to refract an incoming ray.

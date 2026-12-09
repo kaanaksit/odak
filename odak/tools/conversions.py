@@ -2,6 +2,11 @@ import numpy as np
 import torch
 
 
+__all__ = [
+    "convert_to_torch",
+    "convert_to_numpy",
+]
+
 def convert_to_torch(a, grad=True):
     """
     A definition to convert Numpy arrays to Torch.

@@ -2,6 +2,21 @@ import numpy as np
 from ..tools import save_image
 
 
+__all__ = [
+    "rayleigh_resolution",
+    "calculate_intensity",
+    "wavenumber",
+    "rotationspeed",
+    "add_random_phase",
+    "add_phase",
+    "set_amplitude",
+    "generate_complex_field",
+    "adjust_phase_only_slm_range",
+    "produce_phase_only_slm_pattern",
+    "calculate_phase",
+    "calculate_amplitude",
+]
+
 def rayleigh_resolution(diameter, focal=None, wavelength=0.0005):
     """
     Definition to calculate rayleigh resolution limit of a lens with a certain focal length and an aperture.

@@ -19,6 +19,14 @@ from typing import Tuple
 from ...learn.tools.matrix import blur_gaussian
 
 
+__all__ = [
+    "extract_local_patches",
+    "compute_local_contrast_similarity",
+    "local_contrast_loss",
+    "color_information_loss",
+    "cvd_loss",
+]
+
 def extract_local_patches(
     image: torch.Tensor, patch_size: int = 4, stride: int = 2
 ) -> Tuple[torch.Tensor, list]:

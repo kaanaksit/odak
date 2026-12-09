@@ -1,6 +1,13 @@
 import numpy as np
 
 
+__all__ = [
+    "double_convergence",
+    "quadratic_phase_function",
+    "prism_phase_function",
+    "linear_grating",
+]
+
 def double_convergence(nx, ny, k, r, dx):
     """
     A definition to generate initial phase for a Gerchberg-Saxton method. For more details consult Sun, Peng, et al.

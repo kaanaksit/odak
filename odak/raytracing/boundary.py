@@ -9,6 +9,21 @@ from ..raytracing.primitives import (
 from ..raytracing.ray import create_ray_from_two_points, propagate_a_ray
 
 
+__all__ = [
+    "reflect",
+    "intersect_w_surface",
+    "get_triangle_normal",
+    "intersect_w_circle",
+    "intersect_w_triangle",
+    "get_sphere_normal",
+    "get_cylinder_normal",
+    "intersection_kernel_for_parametric_surfaces",
+    "propagate_parametric_intersection_error",
+    "intersect_parametric",
+    "intersect_w_cylinder",
+    "intersect_w_sphere",
+]
+
 def reflect(input_ray, normal):
     """
     Definition to reflect an incoming ray from a surface defined by a surface normal. Used method described in G.H. Spencer and M.V.R.K. Murty, "General Ray-Tracing Procedure", 1961.

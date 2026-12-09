@@ -9,6 +9,11 @@ from ...log import logger
 from os.path import join
 
 
+__all__ = [
+    "holobeam_multiholo",
+    "focal_surface_light_propagation",
+]
+
 class holobeam_multiholo(torch.nn.Module):
     """
     The learned holography model used in the paper, Akşit, Kaan, and Yuta Itoh. "HoloBeam: Paper-Thin Near-Eye Displays." In 2023 IEEE Conference Virtual Reality and 3D User Interfaces (VR), pp. 581-591. IEEE, 2023.

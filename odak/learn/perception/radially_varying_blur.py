@@ -3,6 +3,10 @@ import torch
 from .foveation import make_pooling_size_map_lod, make_equi_pooling_size_map_lod
 
 
+__all__ = [
+    "RadiallyVaryingBlur",
+]
+
 class RadiallyVaryingBlur:
     """
 

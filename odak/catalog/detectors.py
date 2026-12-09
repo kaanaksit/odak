@@ -6,6 +6,10 @@ from ..visualize.plotly import detectorshow
 from ..tools.sample import grid_sample
 
 
+__all__ = [
+    "plane_detector",
+]
+
 class plane_detector:
     """
     A class to represent a plane detector. This is generally useful in raytracing and wave calculations.

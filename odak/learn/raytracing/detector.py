@@ -4,6 +4,10 @@ from .boundary import intersect_w_surface
 from ..tools import grid_sample
 
 
+__all__ = [
+    "detector",
+]
+
 class detector:
     """
     A class to represent a detector.

@@ -9,6 +9,10 @@ from ..tools import zero_pad, crop_center, circular_binary_mask
 from ...log import logger
 
 
+__all__ = [
+    "propagator",
+]
+
 class propagator:
     """
     A light propagation model that propagates light to desired image plane with two separate propagations.

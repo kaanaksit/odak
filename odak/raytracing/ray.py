@@ -2,6 +2,15 @@ import numpy as np
 from ..tools import rotate_points
 
 
+__all__ = [
+    "create_ray",
+    "create_ray_from_two_points",
+    "create_ray_from_angles",
+    "propagate_a_ray",
+    "calculate_intersection_of_two_rays",
+    "find_nearest_points",
+]
+
 def create_ray(x0y0z0, abg):
     """
     Definition to create a ray.

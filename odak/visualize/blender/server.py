@@ -23,6 +23,15 @@ ALLOWED_FUNCTIONS = {
 }
 
 
+__all__ = [
+    "whisper2blender",
+    "run_in_main_thread",
+    "validate_and_queue_command",
+    "parse_function_call_safely",
+    "execute_queued_functions",
+    "main",
+]
+
 class whisper2blender(threading.Thread):
     def __init__(self, port=8082, host="127.0.0.1", path_max=4096):
         threading.Thread.__init__(self)

@@ -7,6 +7,10 @@ from .foveation import make_radial_map
 from .util import check_loss_inputs
 
 
+__all__ = [
+    "MetamericLoss",
+]
+
 class MetamericLoss:
     """
     The `MetamericLoss` class provides a perceptual loss function.

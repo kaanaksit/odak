@@ -15,12 +15,12 @@ This package contains modules for:
 
 """
 
-import odak.learn.wave
-import odak.learn.tools
-import odak.learn.perception
-import odak.learn.raytracing
-import odak.learn.models
-import odak.learn.lensless
+import odak.learn.wave as wave
+import odak.learn.tools as tools
+import odak.learn.perception as perception
+import odak.learn.raytracing as raytracing
+import odak.learn.models as models
+import odak.learn.lensless as lensless
 
 # Make modules available at package level
 __all__ = ["wave", "tools", "perception", "raytracing", "models", "lensless"]

@@ -3,6 +3,11 @@ import torch
 import math
 
 
+__all__ = [
+    "pad_image_for_pyramid",
+    "SpatialSteerablePyramid",
+]
+
 def pad_image_for_pyramid(image, n_pyramid_levels):
     """
     Pads an image to the extent necessary to compute a steerable pyramid of the input image.
