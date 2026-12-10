@@ -3,6 +3,12 @@ import torch
 import torch.nn as nn
 
 
+__all__ = [
+    "CVVDP",
+    "FVVDP",
+    "LPIPS",
+]
+
 class CVVDP(nn.Module):
     def __init__(self, device=torch.device("cpu")):
         """

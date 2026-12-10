@@ -2,6 +2,10 @@ import json
 import urllib.request
 
 
+__all__ = [
+    "query_llm",
+]
+
 def query_llm(
     prompt,
     address="127.0.0.1",

@@ -2,6 +2,16 @@ import torch
 import math
 
 
+__all__ = [
+    "make_3d_location_map",
+    "make_eccentricity_distance_maps",
+    "make_pooling_size_map_pixels",
+    "make_pooling_size_map_lod",
+    "make_radial_map",
+    "make_equi_pooling_size_map_pixels",
+    "make_equi_pooling_size_map_lod",
+]
+
 def make_3d_location_map(
     image_pixel_size, real_image_width=0.3, real_viewing_distance=0.6
 ):

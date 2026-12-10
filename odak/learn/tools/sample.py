@@ -2,6 +2,10 @@ import torch
 from .transformation import rotate_points
 
 
+__all__ = [
+    "grid_sample",
+]
+
 def grid_sample(
     no=[10, 10], size=[100.0, 100.0], center=[0.0, 0.0, 0.0], angles=[0.0, 0.0, 0.0]
 ):

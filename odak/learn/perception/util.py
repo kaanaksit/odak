@@ -1,6 +1,11 @@
 import torch
 
 
+__all__ = [
+    "check_loss_inputs",
+    "slice_rgbd_targets",
+]
+
 def check_loss_inputs(loss_name, image, target):
     if image.size() != target.size():
         raise Exception(

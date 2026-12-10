@@ -8,6 +8,10 @@ from ..raytracing.primitives import define_sphere, define_circle
 from ..raytracing.boundary import intersect_w_circle, intersect_w_sphere
 
 
+__all__ = [
+    "plano_convex_lens",
+]
+
 class plano_convex_lens:
     """
     A class to represent a plano-convex lens. This is generally useful for raytracing and wave calculations.

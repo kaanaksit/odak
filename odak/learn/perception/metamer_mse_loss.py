@@ -6,6 +6,10 @@ from .spatial_steerable_pyramid import pad_image_for_pyramid
 from .util import check_loss_inputs
 
 
+__all__ = [
+    "MetamerMSELoss",
+]
+
 class MetamerMSELoss:
     """
     The `MetamerMSELoss` class provides a perceptual loss function. This generates a metamer for the target image, and then optimises the source image to be the same as this target image metamer.

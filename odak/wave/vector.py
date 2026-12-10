@@ -3,6 +3,12 @@ from ..tools import distance_between_two_points
 from .utils import calculate_amplitude, calculate_phase
 
 
+__all__ = [
+    "propagate_field",
+    "propagate_plane_waves",
+    "electric_field_per_plane_wave",
+]
+
 def propagate_field(points0, points1, field0, wave_number, direction=1):
     """
     Definition to propagate a field from points to an another points in space: propagate a given array of spherical sources to given set of points in space.

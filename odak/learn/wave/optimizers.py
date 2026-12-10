@@ -15,6 +15,10 @@ from ..tools import (
 from ...log import logger
 
 
+__all__ = [
+    "multi_color_hologram_optimizer",
+]
+
 class multi_color_hologram_optimizer:
     """
     A class for optimizing single or multi color holograms.

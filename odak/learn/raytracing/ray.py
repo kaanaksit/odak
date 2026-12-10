@@ -2,6 +2,16 @@ import torch
 from ..tools import rotate_points
 
 
+__all__ = [
+    "create_ray",
+    "create_ray_from_two_points",
+    "create_ray_from_all_pairs",
+    "create_ray_from_grid_w_luminous_angle",
+    "create_ray_from_point_w_luminous_angle",
+    "propagate_ray",
+    "get_points_along_a_ray_segment",
+]
+
 def create_ray(xyz, abg, direction=False):
     """
     Definition to create a ray.

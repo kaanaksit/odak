@@ -1,6 +1,10 @@
 from .file import read_text_file
 
 
+__all__ = [
+    "latex",
+]
+
 class latex:
     """
     A class to work with latex documents.

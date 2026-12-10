@@ -2,6 +2,13 @@ import torch
 import numpy as np
 
 
+__all__ = [
+    "quadratic_phase_function",
+    "prism_grating",
+    "blazed_grating",
+    "linear_grating",
+]
+
 def quadratic_phase_function(nx, ny, k, focal=0.4, dx=0.001, offset=[0, 0]):
     """
     A definition to generate 2D quadratic phase function, which is typically use to represent lenses.

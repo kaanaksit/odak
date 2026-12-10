@@ -33,6 +33,15 @@ from ..tools import (
 )
 
 
+__all__ = [
+    "STEFunction",
+    "StraightThroughEstimator",
+    "complex_3d_gaussians",
+    "Scene",
+    "complex_2d_gaussians",
+    "Scene2D",
+]
+
 def _bandlimited_angular_spectrum_propagation(
     field,
     wavelength,

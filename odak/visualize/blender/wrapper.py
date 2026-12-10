@@ -8,6 +8,16 @@ host = "localhost"
 port = 8082
 
 
+__all__ = [
+    "send_msg",
+    "import_ply",
+    "prepare",
+    "delete_the_cube",
+    "render",
+    "cylinder_between",
+    "quit",
+]
+
 def send_msg(cmds):
     """
     Definition to send command to blender server started by `odak/visualize/blender/server.py`.Make sure that you call init() definition from `odak/visualize/blender/__init__.py` to start the server first.

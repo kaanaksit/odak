@@ -23,7 +23,7 @@ setup(
     install_requires=install_requires,
     packages=find_packages(where="."),
     package_dir={"odak": "odak"},
-    package_data={"odak": ["catalog/data/*.json", "learn/models/*.json"]},
+    package_data={"odak": ["catalog/data/*.json", "learn/models/*.json", "py.typed"]},
     data_files=[
         (
             "",

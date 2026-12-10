@@ -5,6 +5,11 @@ from .spatial_steerable_pyramid import SpatialSteerablePyramid, pad_image_for_py
 from .util import check_loss_inputs
 
 
+__all__ = [
+    "uniform_blur",
+    "MetamericLossUniform",
+]
+
 def uniform_blur(image, pooling_size):
     original_size = image.size()[-2:]
     down = torch.nn.functional.interpolate(

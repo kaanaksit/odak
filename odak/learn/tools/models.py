@@ -1,5 +1,10 @@
 
 
+__all__ = [
+    "freeze",
+    "unfreeze",
+]
+
 def freeze(model):
     """
     A utility function to freeze the parameters of a provided model.

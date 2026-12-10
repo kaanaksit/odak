@@ -4,6 +4,10 @@ from .radially_varying_blur import RadiallyVaryingBlur
 from .util import check_loss_inputs
 
 
+__all__ = [
+    "BlurLoss",
+]
+
 class BlurLoss:
     """
 

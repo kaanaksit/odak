@@ -1,6 +1,10 @@
 import torch
 
 
+__all__ = [
+    "PerspectiveCamera",
+]
+
 class PerspectiveCamera:
     """
     A lightweight perspective camera model.

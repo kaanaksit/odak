@@ -7,6 +7,10 @@ from ..tools.transformation import rotate_points, tilt_towards
 from ..raytracing.ray import create_ray_from_two_points
 
 
+__all__ = [
+    "thin_diffuser",
+]
+
 class thin_diffuser:
     """
     A class to represent a thin diffuser. This is generally useful for raytracing and wave calculations.

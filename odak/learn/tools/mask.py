@@ -2,6 +2,10 @@ import torch
 from typing import Union
 
 
+__all__ = [
+    "circular_binary_mask",
+]
+
 def circular_binary_mask(
     px: int, py: int, r: Union[int, float], offset_x: float = 0.0, offset_y: float = 0.0
 ) -> torch.Tensor:

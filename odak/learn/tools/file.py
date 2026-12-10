@@ -6,6 +6,14 @@ from ...tools.file import (
 )
 
 
+__all__ = [
+    "resize",
+    "load_image",
+    "save_image",
+    "save_torch_tensor",
+    "torch_load",
+]
+
 def resize(image, multiplier=0.5, mode="nearest"):
     """
     Definition to resize an image.

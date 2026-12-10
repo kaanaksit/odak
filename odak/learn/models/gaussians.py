@@ -6,6 +6,12 @@ import os
 from tqdm import tqdm
 
 
+__all__ = [
+    "gaussian_2d",
+    "gaussians_2d",
+    "gaussian_3d_volume",
+]
+
 class gaussian_2d(torch.nn.Module):
     """
     2D Gaussian model for learning image representations using 2D Gaussian primitives.

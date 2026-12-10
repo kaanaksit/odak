@@ -3,6 +3,18 @@ from .transformation import rotate_points
 from ..raytracing import create_ray_from_two_points
 
 
+__all__ = [
+    "random_sample_point_cloud",
+    "sphere_sample",
+    "sphere_sample_uniform",
+    "box_volume_sample",
+    "circular_sample",
+    "circular_uniform_random_sample",
+    "circular_uniform_sample",
+    "grid_sample",
+    "batch_of_rays",
+]
+
 def random_sample_point_cloud(point_cloud, no, p=None):
     """
     Definition to pull a subset of points from a point cloud with a given probability.

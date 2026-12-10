@@ -13,6 +13,12 @@ import torch.nn.functional as F
 from ...log import logger
 
 
+__all__ = [
+    "weber_contrast",
+    "michelson_contrast",
+    "content_aware_contrast_ratio",
+]
+
 def _validate_contrast_inputs(
     image: torch.Tensor, roi_high: list, roi_low: list
 ) -> torch.Tensor:
