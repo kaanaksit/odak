@@ -128,7 +128,10 @@ def compute_local_contrast_similarity(
 
     similarity = numerator / denominator
 
-    return similarity
+    # The contrast term is bounded by 1 analytically, but independent
+    # rounding of the numerator and denominator can leak one float32 ulp
+    # past the bound, so clamp the result to the documented range.
+    return similarity.clamp(0.0, 1.0)
 
 
 def local_contrast_loss(
