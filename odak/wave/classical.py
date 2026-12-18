@@ -274,7 +274,7 @@ def transfer_function_fresnel(field, k, distance, dx, wavelength):
     fx = np.linspace(-1.0 / 2.0 / dx, 1.0 / 2.0 / dx, nu)
     fy = np.linspace(-1.0 / 2.0 / dx, 1.0 / 2.0 / dx, nv)
     FX, FY = np.meshgrid(fx, fy)
-    H = np.exp(-1j * distance * (k - np.pi * wavelength * (FX**2 + FY**2)))
+    H = np.exp(1j * distance * (k - np.pi * wavelength * (FX**2 + FY**2)))
     U1 = np.fft.fft2(np.fft.fftshift(field)) * ((1 / L) ** 2)
     U2 = np.fft.fftshift(H) * U1
     result = np.fft.ifftshift(np.fft.ifft2(U2)) / ((1 / L) ** 2)
