@@ -877,7 +877,7 @@ def get_transfer_function_fresnel_kernel(
     fy = torch.fft.fftshift(torch.fft.fftfreq(nv, d=dx, dtype=torch.float32, device=device))
     FY, FX = torch.meshgrid(fx, fy, indexing="ij")
     k = wavenumber(wavelength)
-    H = torch.exp(-1j * distance * (k - torch.pi * wavelength * (FX**2 + FY**2)))
+    H = torch.exp(1j * distance * (k - torch.pi * wavelength * (FX**2 + FY**2)))
     return H
 
 
