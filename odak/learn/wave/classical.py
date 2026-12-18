@@ -873,12 +873,8 @@ def get_transfer_function_fresnel_kernel(
                          Complex kernel in Fourier domain.
     """
     distance = torch.tensor([distance]).to(device)
-    fx = torch.linspace(
-        -1.0 / 2.0 / dx, 1.0 / 2.0 / dx, nu, dtype=torch.float32, device=device
-    )
-    fy = torch.linspace(
-        -1.0 / 2.0 / dx, 1.0 / 2.0 / dx, nv, dtype=torch.float32, device=device
-    )
+    fx = torch.fft.fftshift(torch.fft.fftfreq(nu, d=dx, dtype=torch.float32, device=device))
+    fy = torch.fft.fftshift(torch.fft.fftfreq(nv, d=dx, dtype=torch.float32, device=device))
     FY, FX = torch.meshgrid(fx, fy, indexing="ij")
     k = wavenumber(wavelength)
     H = torch.exp(-1j * distance * (k - torch.pi * wavelength * (FX**2 + FY**2)))
@@ -957,12 +953,8 @@ def get_angular_spectrum_kernel(
                          Complex kernel in Fourier domain.
     """
     distance = torch.tensor([distance]).to(device)
-    fx = torch.linspace(
-        -1.0 / 2.0 / dx, 1.0 / 2.0 / dx, nu, dtype=torch.float32, device=device
-    )
-    fy = torch.linspace(
-        -1.0 / 2.0 / dx, 1.0 / 2.0 / dx, nv, dtype=torch.float32, device=device
-    )
+    fx = torch.fft.fftshift(torch.fft.fftfreq(nu, d=dx, dtype=torch.float32, device=device))
+    fy = torch.fft.fftshift(torch.fft.fftfreq(nv, d=dx, dtype=torch.float32, device=device))
     FY, FX = torch.meshgrid(fx, fy, indexing="ij")
     H = torch.exp(
         1j
@@ -1008,12 +1000,8 @@ def get_incoherent_angular_spectrum_kernel(
                          Complex kernel in Fourier domain.
     """
     distance = torch.tensor([distance]).to(device)
-    fx = torch.linspace(
-        -1.0 / 2.0 / dx, 1.0 / 2.0 / dx, nu, dtype=torch.float32, device=device
-    )
-    fy = torch.linspace(
-        -1.0 / 2.0 / dx, 1.0 / 2.0 / dx, nv, dtype=torch.float32, device=device
-    )
+    fx = torch.fft.fftshift(torch.fft.fftfreq(nu, d=dx, dtype=torch.float32, device=device))
+    fy = torch.fft.fftshift(torch.fft.fftfreq(nv, d=dx, dtype=torch.float32, device=device))
     FY, FX = torch.meshgrid(fx, fy, indexing="ij")
     H = torch.exp(
         1j
@@ -1148,20 +1136,8 @@ def get_band_limited_angular_spectrum_kernel(
     """
     x = dx * float(nu)
     y = dx * float(nv)
-    fx = torch.linspace(
-        -1 / (2 * dx) + 0.5 / (2 * x),
-        1 / (2 * dx) - 0.5 / (2 * x),
-        nu,
-        dtype=torch.float32,
-        device=device,
-    )
-    fy = torch.linspace(
-        -1 / (2 * dx) + 0.5 / (2 * y),
-        1 / (2 * dx) - 0.5 / (2 * y),
-        nv,
-        dtype=torch.float32,
-        device=device,
-    )
+    fx = torch.fft.fftshift(torch.fft.fftfreq(nu, d=dx, dtype=torch.float32, device=device))
+    fy = torch.fft.fftshift(torch.fft.fftfreq(nv, d=dx, dtype=torch.float32, device=device))
     FY, FX = torch.meshgrid(fx, fy, indexing="ij")
     HH_exp = 2 * torch.pi * torch.sqrt(1 / wavelength**2 - (FX**2 + FY**2))
     distance = torch.tensor([distance], device=device)
@@ -1285,20 +1261,8 @@ def get_shifted_band_limited_angular_spectrum_kernel(
     """
     x = dx * float(nu)
     y = dx * float(nv)
-    fx = torch.linspace(
-        -1 / (2 * dx) + 0.5 / (2 * x),
-        1 / (2 * dx) - 0.5 / (2 * x),
-        nu,
-        dtype=torch.float32,
-        device=device,
-    )
-    fy = torch.linspace(
-        -1 / (2 * dx) + 0.5 / (2 * y),
-        1 / (2 * dx) - 0.5 / (2 * y),
-        nv,
-        dtype=torch.float32,
-        device=device,
-    )
+    fx = torch.fft.fftshift(torch.fft.fftfreq(nu, d=dx, dtype=torch.float32, device=device))
+    fy = torch.fft.fftshift(torch.fft.fftfreq(nv, d=dx, dtype=torch.float32, device=device))
     FY, FX = torch.meshgrid(fx, fy, indexing="ij")
     FX_shifted = FX + offset_fx
     FY_shifted = FY + offset_fy

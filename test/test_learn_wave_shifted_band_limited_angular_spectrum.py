@@ -494,16 +494,8 @@ def test_correctness(device=torch.device("cpu"), output_directory="test_output")
     # residual ones: reproduce the kernel independently at a moderate offset and confirm the
     # phase matches (compared as complex values, since the unwrapped phase reaches tens of
     # thousands of radians here, beyond float32's precision to represent "mod 2*pi" directly).
-    fx = torch.linspace(
-        -1 / (2 * pixel_pitch) + 0.5 / (2 * resolution[0] * pixel_pitch),
-        1 / (2 * pixel_pitch) - 0.5 / (2 * resolution[0] * pixel_pitch),
-        resolution[0], dtype=torch.float32, device=device,
-    )
-    fy = torch.linspace(
-        -1 / (2 * pixel_pitch) + 0.5 / (2 * resolution[1] * pixel_pitch),
-        1 / (2 * pixel_pitch) - 0.5 / (2 * resolution[1] * pixel_pitch),
-        resolution[1], dtype=torch.float32, device=device,
-    )
+    fx = torch.fft.fftshift(torch.fft.fftfreq(resolution[0], d=pixel_pitch, dtype=torch.float32, device=device))
+    fy = torch.fft.fftshift(torch.fft.fftfreq(resolution[1], d=pixel_pitch, dtype=torch.float32, device=device))
     FY, FX = torch.meshgrid(fx, fy, indexing="ij")
     offset_fx_phase_check = 3.0 * grid_nyquist
     FX_shifted, FY_shifted = FX + offset_fx_phase_check, FY
@@ -815,8 +807,8 @@ def _kernel(nu, nv, dx, wavelength, distance, offset_fx, offset_fy, apply_mask, 
     (carrier-included) frequency (the literal-Eq.9 fix candidate). offset=0 reproduces original
     BASM's own kernel exactly; apply_mask=False reproduces "bandlimit off" for either case."""
     x, y = dx * float(nu), dx * float(nv)
-    fx = torch.linspace(-1 / (2 * dx) + 0.5 / (2 * x), 1 / (2 * dx) - 0.5 / (2 * x), nu, dtype=torch.float32, device=device)
-    fy = torch.linspace(-1 / (2 * dx) + 0.5 / (2 * y), 1 / (2 * dx) - 0.5 / (2 * y), nv, dtype=torch.float32, device=device)
+    fx = torch.fft.fftshift(torch.fft.fftfreq(nu, d=dx, dtype=torch.float32, device=device))
+    fy = torch.fft.fftshift(torch.fft.fftfreq(nv, d=dx, dtype=torch.float32, device=device))
     FY, FX = torch.meshgrid(fx, fy, indexing="ij")
     FX_shifted, FY_shifted = FX + offset_fx, FY + offset_fy
 
