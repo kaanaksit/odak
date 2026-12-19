@@ -956,6 +956,8 @@ def get_angular_spectrum_kernel(
     fx = torch.fft.fftshift(torch.fft.fftfreq(nu, d=dx, dtype=torch.float32, device=device))
     fy = torch.fft.fftshift(torch.fft.fftfreq(nv, d=dx, dtype=torch.float32, device=device))
     FY, FX = torch.meshgrid(fx, fy, indexing="ij")
+    kz_squared = 1.0 - (wavelength * FX) ** 2 - (wavelength * FY) ** 2
+    propagating = kz_squared >= 0.0
     H = torch.exp(
         1j
         * distance
@@ -964,10 +966,11 @@ def get_angular_spectrum_kernel(
             * (
                 torch.pi
                 * (1 / wavelength)
-                * torch.sqrt(1.0 - (wavelength * FX) ** 2 - (wavelength * FY) ** 2)
+                * torch.sqrt(torch.clamp(kz_squared, min=0.0))
             )
         )
     )
+    H = H * propagating
     H = H.to(device)
     return H
 
@@ -1003,6 +1006,8 @@ def get_incoherent_angular_spectrum_kernel(
     fx = torch.fft.fftshift(torch.fft.fftfreq(nu, d=dx, dtype=torch.float32, device=device))
     fy = torch.fft.fftshift(torch.fft.fftfreq(nv, d=dx, dtype=torch.float32, device=device))
     FY, FX = torch.meshgrid(fx, fy, indexing="ij")
+    kz_squared = 1.0 - (wavelength * FX) ** 2 - (wavelength * FY) ** 2
+    propagating = kz_squared >= 0.0
     H = torch.exp(
         1j
         * distance
@@ -1011,10 +1016,11 @@ def get_incoherent_angular_spectrum_kernel(
             * (
                 torch.pi
                 * (1 / wavelength)
-                * torch.sqrt(1.0 - (wavelength * FX) ** 2 - (wavelength * FY) ** 2)
+                * torch.sqrt(torch.clamp(kz_squared, min=0.0))
             )
         )
     )
+    H = H * propagating
     H_ptime = correlation_2d(H, H)
     H = H_ptime.to(device)
     return H
@@ -1139,12 +1145,15 @@ def get_band_limited_angular_spectrum_kernel(
     fx = torch.fft.fftshift(torch.fft.fftfreq(nu, d=dx, dtype=torch.float32, device=device))
     fy = torch.fft.fftshift(torch.fft.fftfreq(nv, d=dx, dtype=torch.float32, device=device))
     FY, FX = torch.meshgrid(fx, fy, indexing="ij")
-    HH_exp = 2 * torch.pi * torch.sqrt(1 / wavelength**2 - (FX**2 + FY**2))
+    kz_squared = 1 / wavelength**2 - (FX**2 + FY**2)
+    propagating = kz_squared >= 0.0
+    HH_exp = 2 * torch.pi * torch.sqrt(torch.clamp(kz_squared, min=0.0))
     distance = torch.tensor([distance], device=device)
     H_exp = torch.mul(HH_exp, distance)
     fx_max = 1 / torch.sqrt((2 * distance * (1 / x)) ** 2 + 1) / wavelength
     fy_max = 1 / torch.sqrt((2 * distance * (1 / y)) ** 2 + 1) / wavelength
-    H_filter = ((torch.abs(FX) < fx_max) & (torch.abs(FY) < fy_max)).clone().detach()
+    B = (torch.abs(FX) < fx_max) & (torch.abs(FY) < fy_max)
+    H_filter = (B & propagating).clone().detach()
     H = generate_complex_field(H_filter, H_exp)
     return H
 
