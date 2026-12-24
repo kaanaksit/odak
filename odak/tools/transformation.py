@@ -121,8 +121,8 @@ def rotate_point(
     rotz         : ndarray
                    Rotation matrix along Z axis.
     """
-    point = np.asarray(point)
-    point -= np.asarray(origin)
+    # Subtract out of place, so that the given point is not modified.
+    point = np.asarray(point, dtype=np.float64) - np.asarray(origin)
     rotx = rotmatx(angles[0])
     roty = rotmaty(angles[1])
     rotz = rotmatz(angles[2])
@@ -169,7 +169,8 @@ def rotate_points(
     if angles[0] == 0 and angles[1] == 0 and angles[2] == 0:
         result = np.array(offset) + points
         return result
-    points -= np.array(origin)
+    # Subtract out of place, so that the given points are not modified.
+    points = np.asarray(points, dtype=np.float64) - np.asarray(origin)
     rotx = rotmatx(angles[0])
     roty = rotmaty(angles[1])
     rotz = rotmatz(angles[2])
