@@ -1122,9 +1122,9 @@ def get_band_limited_angular_spectrum_kernel(
     Parameters
     ----------
     nu                 : int
-                         Resolution at X axis in pixels.
+                         Number of rows along the Y axis.
     nv                 : int
-                         Resolution at Y axis in pixels.
+                         Number of columns along the X axis.
     dx                 : float
                          Pixel pitch in meters.
     wavelength         : float
@@ -1140,18 +1140,18 @@ def get_band_limited_angular_spectrum_kernel(
     H                  : torch.complex64
                          Complex kernel in Fourier domain.
     """
-    x = dx * float(nu)
-    y = dx * float(nv)
-    fx = torch.fft.fftshift(torch.fft.fftfreq(nu, d=dx, dtype=torch.float32, device=device))
-    fy = torch.fft.fftshift(torch.fft.fftfreq(nv, d=dx, dtype=torch.float32, device=device))
-    FY, FX = torch.meshgrid(fx, fy, indexing="ij")
+    height = dx * float(nu)
+    width = dx * float(nv)
+    fy = torch.fft.fftshift(torch.fft.fftfreq(nu, d=dx, dtype=torch.float32, device=device))
+    fx = torch.fft.fftshift(torch.fft.fftfreq(nv, d=dx, dtype=torch.float32, device=device))
+    FY, FX = torch.meshgrid(fy, fx, indexing="ij")
     kz_squared = 1 / wavelength**2 - (FX**2 + FY**2)
     propagating = kz_squared >= 0.0
     HH_exp = 2 * torch.pi * torch.sqrt(torch.clamp(kz_squared, min=0.0))
     distance = torch.tensor([distance], device=device)
     H_exp = torch.mul(HH_exp, distance)
-    fx_max = 1 / torch.sqrt((2 * distance * (1 / x)) ** 2 + 1) / wavelength
-    fy_max = 1 / torch.sqrt((2 * distance * (1 / y)) ** 2 + 1) / wavelength
+    fx_max = 1 / torch.sqrt((2 * distance * (1 / width)) ** 2 + 1) / wavelength
+    fy_max = 1 / torch.sqrt((2 * distance * (1 / height)) ** 2 + 1) / wavelength
     B = (torch.abs(FX) < fx_max) & (torch.abs(FY) < fy_max)
     H_filter = (B & propagating).clone().detach()
     H = generate_complex_field(H_filter, H_exp)
@@ -1245,9 +1245,9 @@ def get_shifted_band_limited_angular_spectrum_kernel(
     Parameters
     ----------
     nu                 : int
-                         Resolution at X axis in pixels.
+                         Number of rows along the Y axis.
     nv                 : int
-                         Resolution at Y axis in pixels.
+                         Number of columns along the X axis.
     dx                 : float
                          Pixel pitch in meters.
     wavelength         : float
@@ -1268,11 +1268,11 @@ def get_shifted_band_limited_angular_spectrum_kernel(
     H                  : torch.complex64
                          Complex kernel in Fourier domain.
     """
-    x = dx * float(nu)
-    y = dx * float(nv)
-    fx = torch.fft.fftshift(torch.fft.fftfreq(nu, d=dx, dtype=torch.float32, device=device))
-    fy = torch.fft.fftshift(torch.fft.fftfreq(nv, d=dx, dtype=torch.float32, device=device))
-    FY, FX = torch.meshgrid(fx, fy, indexing="ij")
+    height = dx * float(nu)
+    width = dx * float(nv)
+    fy = torch.fft.fftshift(torch.fft.fftfreq(nu, d=dx, dtype=torch.float32, device=device))
+    fx = torch.fft.fftshift(torch.fft.fftfreq(nv, d=dx, dtype=torch.float32, device=device))
+    FY, FX = torch.meshgrid(fy, fx, indexing="ij")
     FX_shifted = FX + offset_fx
     FY_shifted = FY + offset_fy
     distance = torch.tensor([distance], device=device)
@@ -1282,8 +1282,8 @@ def get_shifted_band_limited_angular_spectrum_kernel(
     HH_exp = 2 * torch.pi * torch.sqrt(torch.clamp(kz_squared, min=0.0))
     H_exp = torch.mul(HH_exp, distance)
 
-    fx_max = 1 / torch.sqrt((2 * distance * (1 / x)) ** 2 + 1) / wavelength
-    fy_max = 1 / torch.sqrt((2 * distance * (1 / y)) ** 2 + 1) / wavelength
+    fx_max = 1 / torch.sqrt((2 * distance * (1 / width)) ** 2 + 1) / wavelength
+    fy_max = 1 / torch.sqrt((2 * distance * (1 / height)) ** 2 + 1) / wavelength
     B = (torch.abs(FX) < fx_max) & (torch.abs(FY) < fy_max)
     H_filter = (B & propagating).clone().detach()
     H = generate_complex_field(H_filter, H_exp)
