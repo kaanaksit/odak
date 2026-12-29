@@ -143,7 +143,7 @@ def closest_point_to_a_ray(point, ray):
 
 def point_to_ray_distance(point, ray_point_0, ray_point_1):
     """
-    Definition to find point's closest distance to a line represented with two points.
+    Find the squared distance from each point to a line represented with two points.
 
     Parameters
     ----------
@@ -156,10 +156,10 @@ def point_to_ray_distance(point, ray_point_0, ray_point_1):
 
     Returns
     ----------
-    distance    : float
-                  Calculated distance.
+    distance    : float or ndarray
+                  Squared distance for each point.
     """
     distance = np.sum(
-        np.cross((point - ray_point_0), (point - ray_point_1)) ** 2
-    ) / np.sum((ray_point_1 - ray_point_0) ** 2)
+        np.cross((point - ray_point_0), (point - ray_point_1)) ** 2, axis=-1
+    ) / np.sum((ray_point_1 - ray_point_0) ** 2, axis=-1)
     return distance
