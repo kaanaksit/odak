@@ -244,16 +244,14 @@ def cylinder_function(point, cylinder):
     cylinder   : ndarray
                  Cylinder parameters, XYZ center and radius.
     point      : ndarray
-                 Point in XYZ.
+                 Point in XYZ or an array of points with shape (N, 3).
 
     Return
     ----------
-    result     : float
-                 Result of the evaluation. Zero if point is on sphere.
+    result     : float or ndarray
+                 One value per point. Zero on the cylinder surface.
     """
     point = np.asarray(point)
-    if len(point.shape) == 1:
-        point = point.reshape((1, 3))
     distance = point_to_ray_distance(
         point,
         np.array([cylinder[0], cylinder[1], cylinder[2]], dtype=np.float64),
