@@ -171,6 +171,8 @@ def fraunhofer(field, k, distance, dx, wavelength):
     """
     A definition to calculate Fraunhofer based beam propagation.
 
+    The input origin and output zero-frequency bin are at index ``size // 2`` on each axis.
+
     Parameters
     ----------
     field            : np.complex
@@ -202,7 +204,8 @@ def fraunhofer(field, k, distance, dx, wavelength):
         / (1j * wavelength * distance)
         * np.exp(1j * k / (2 * distance) * FZ)
     )
-    result = c * np.fft.ifftshift(np.fft.fft2(np.fft.fftshift(field))) * dx**2
+    spectrum = np.fft.fft2(np.fft.ifftshift(field))
+    result = c * np.fft.fftshift(spectrum) * dx**2
     return result
 
 

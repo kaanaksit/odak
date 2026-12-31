@@ -399,6 +399,8 @@ def fraunhofer(field, k, distance, dx, wavelength):
     """
     A definition to calculate light transport usin Fraunhofer approximation.
 
+    The input origin and output zero-frequency bin are at index ``size // 2`` on each spatial axis.
+
     Parameters
     ----------
     field            : torch.complex
@@ -424,7 +426,9 @@ def fraunhofer(field, k, distance, dx, wavelength):
     Z = torch.pow(X, 2) + torch.pow(Y, 2)
     c = 1.0 / (1j * wavelength * distance) * torch.exp(1j * k * 0.5 / distance * Z)
     c = c.to(field.device)
-    result = c * torch.fft.ifftshift(torch.fft.fft2(torch.fft.fftshift(field))) * dx**2
+    spatial_dims = (-2, -1)
+    spectrum = torch.fft.fft2(torch.fft.ifftshift(field, dim=spatial_dims), dim=spatial_dims)
+    result = c * torch.fft.fftshift(spectrum, dim=spatial_dims) * dx**2
     return result
 
 
